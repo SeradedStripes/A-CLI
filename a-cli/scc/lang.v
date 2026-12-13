@@ -15,6 +15,161 @@ struct LangDef {
 fn all_languages() []LangDef {
 	return [
 		LangDef{
+			name:					 'A'
+			extensions:    ['a', 'a+']
+			line_comments: ['⍝']
+			delims:				 '"\''
+			keywords:			 ['if', 'else', 'while', 'do', 'case']
+		},
+		LangDef{
+			name:					 'B'
+			extensions:    ['b']
+			blocks:				 [['/*', '*/']]
+			delims:				 '"\''
+			keywords:			 ['auto', 'extrn', 'if', 'else', 'while', 'switch', 'case', 'default', 'goto', 'return']
+		},
+		LangDev{
+			name:					 'C'
+			extensions:		 ['c', 'h']
+			line_comments: ['//']
+			blocks:				 [['/*', '*/']]
+			delims:				 '"\''
+			keywords:			 ['if', 'for', 'while', 'switch', 'case']
+		},
+		LangDef{
+			name:					 'C++'
+			extensions:		 ['cpp', 'cc', 'cxx', 'c++', 'C', 'hpp', 'hh', 'hxx']
+			line_comments: ['//']
+			blocks:				 [['/*', '*/']]
+			delims:				 '"\''
+			keywords:			 ['if', 'else', 'for', 'while', 'do', 'switch', 'case', 'default', 'break', 'continue', 'return', 'goto', 'struct', 'union', 'enum', 'typedef']
+		},
+		LangDef{
+			name:					 "Ć"
+			extensions:		 ['ci']
+			line_comments: ['//']
+			blocks:				 [['/*', '*/']]
+			delims:				 '"\''
+			keywords:			 ['if', 'else', 'for', 'foreach', 'while', 'do', 'switch', 'case', 'default', 'break', 'continue', 'return', 'throw', 'class', 'enum']
+		},
+		LangDef{
+			name:					 'D'
+			extensions:    ['d', 'di']
+			shebangs:      ['rdmd', 'dmd']
+			line_comments: ['//']
+			blocks:				 [['/*', '*/'], ['/+', '+/']]
+			delims:				 '"\'`'
+			keywords:			 ['if', 'else', 'for', 'foreach', 'foreach_reverse', 'while', 'do', 'switch', 'case', 'default', 'try', 'catch', 'finally', 'throw', 'return', 'break', 'continue', 'struct', 'class', 'interface', 'enum']
+		},
+		LangDef{
+			name:					 'E'
+			extensions:		 ['e', 'emaker', 'caplet']
+			shebangs:			 ['rune']
+			line_comments: ['#', '//']
+			blocks:				 [['/**', '*/'], ['/*', '*/']]
+			delims:				 '"\''
+			keywords:			 ['def', 'to', 'method', 'if', 'else', 'for', 'while', 'switch', 'match', 'try', 'catch', 'finally', 'escape', 'return', 'bind', 'var']
+		},
+		LangDef{
+			name:					 'F'
+			extensions:		 ['f90', 'f95', 'f']
+			line_comments: ['!']
+			delims:				 '"\''
+			keywords:			 ['program', 'module', 'subroutine', 'function', 'if', 'then', 'else', 'select', 'case', 'do', 'cycle', 'exit', 'return', 'stop']
+		},
+		LangDef{
+			name:					 'G' // LabVIEW G (Graphical) & G-code
+			extensions:    ['vi', 'g', 'gcode', 'nc']
+			line_comments: [';']
+			blocks:				 [['(', ')']]
+			delims:				 '"'
+		},
+		LangDef{
+			name:				 	 'H' // Experimental / Art Languages (H & h)
+			extensions:    ['h']
+			line_comments: ['//', '#']
+			delims:				 '"\''
+		},
+		LangDef{
+			name:					 'I' // J-inspired Array Language
+			extensions:		 ['i']
+			line_comments: ['NB.']
+			delims:				 '\''
+		},
+		LangDef{
+			name:					 'J'
+			extensions:    ['ijs', 'ijt', 'j']
+			shebangs:			 ['jconsole', 'ijconsole']
+			line_comments: ['NB.']
+			delims:				 '\''
+			keywords:			 ['if.', 'do.', 'else.', 'elseif.', 'end.', 'while.', 'whilst.', 'for.', 'select.', 'case.', 'fcase.', 'try.', 'catch.', 'return.', 'throw.']
+		},
+		LangDef{
+			name:					 'K'
+			extensions:    ['k']
+			shebangs:      ['k']
+			line_comments: ['/']
+			blocks:        [['/', '\\']]
+			delims:				 '"'
+			keywords:			 ['if', 'do', 'while']
+		},
+		LangDef{
+			name:					 'L' // L (Little/TCL-C hybird) & Lisp subset variants
+			extensions:    ['l']
+			line_comments: ['//', '#']
+			blocks:        [['/*', '*/']]
+			delims:				 '"\''
+			keywords:      ['if', 'else', 'for', 'foreach', 'while', 'do', 'switch', 'case', 'default', 'break', 'continue', 'return', 'struct', 'typedef']
+		},
+		LangDef{
+			name:					 'M' // MUMPS
+			extensions:    ['m', 'mps', 'mumps']
+			shebangs:      ['mumps', 'gtm']
+			line_comments: [';']
+			delims:				 '"'
+			keywords:      ['if', 'else', 'for', 'do', 'goto', 'quit', 'halt', 'hang', 'new', 'set', 'kill', 'write', 'read', 'open', 'close', 'use', 'xecute']
+		},
+		LangDef{
+			name:					 'M (Power Query)'
+			extensions:    ['pq', 'm']
+			line_comments: ['//']
+			blocks:        [['/*', '*/']]
+			delims:        '"'
+			keywords:      ['let', 'in', 'if', 'then', 'else', 'try', 'otherwise', 'each', 'error', 'section', 'shared', 'type']
+		},
+		LangDef{
+			name:          'N' // Neural Network specification DSL
+			extensions:    ['n']
+			line_comments: ['//']
+			blocks:        [['/*', '*/']]
+			delims:        '"\''
+		},
+		Langdef{
+			name:					 'O' // Stack-based esoteric gold language
+			extensions:    ['o']
+			delims:        '"\''
+		},
+		Langdef{
+			name:					 'P' // Microsoft state-machine modeling language
+			extensions:    ['p']
+			line_comments: ['//']
+			blocks:        [['/*', '*/']]
+			keywords:      ['machine', 'start', 'state', 'hot', 'cold', 'on', 'do', 'goto', 'push', 'pop', 'entry', 'exit', 'if', 'else', 'while', 'return', 'send', 'raise', 'announce', 'receive', 'case', 'new', 'fun', 'event', 'type', 'enum', 'spec']
+		},
+		LangDef{
+			name:					 'P′′' // Böhm's minimal Turing-complete language
+			extensions:    ['p']
+		},
+		LangDef{
+			name:          'Q' // kdb+ query language
+			extensions:    ['q']
+			shebangs:      ['q']
+			line_comments: ['/']
+			blocks:        [['/', '\\']]
+			delims:        '"'
+			keywords:      ['if', 'do', 'while', 'select', 'exec', 'update', 'delete', 'from', 'where', 'by']
+		}
+		LangDef{
 			name:          'V'
 			extensions:    ['v', 'vv', 'vsh']
 			line_comments: ['//']
