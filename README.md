@@ -9,7 +9,7 @@ A CLI is for linux.
 
 - Built in Htop/Btop alternative (a top)
 - Built in actually useful help command (a help)
-- LOC counter with support for a bunch of languages (a loc)
+- SCC (source code counter) with support for a bunch of languages (a scc)
 - Fastfetch/Neofetch alternative (a fetch)
 - Image outputs using external Apis (see in help command)
 - More soon!
