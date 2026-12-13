@@ -1,0 +1,18 @@
+# A CLI
+
+A CLI is a CLI that uses the prefix "A".  
+A CLI contains a bunch of useful, built-in, commands that I find tiring to have to remember the names of and or have as extra packages on my pc.
+
+A CLI is for linux.
+
+## Features
+
+- Built in Htop/Btop alternative (a top)
+- Built in actually useful help command (a help)
+- LOC counter with support for a bunch of languages (a loc)
+- Fastfetch/Neofetch alternative (a fetch)
+- More soon!
+
+## License
+
+A CLI is licensed under the Apache 2.0 License.
