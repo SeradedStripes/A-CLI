@@ -5,7 +5,7 @@ import os
 fn main() {
 	args := os.args[1..]
 	if args.len == 0 {
-		print_usage()
+		cmd_help([]) or { exit(1) }
 		return
 	}
 	cmd := args[0]
@@ -17,8 +17,14 @@ fn main() {
 				exit(1)
 			}
 		}
-		'help', '-h', '--help', '-help' {
-			print_usage()
+		'help' {
+			cmd_help(rest) or {
+				eprintln('a help: ${err}')
+				exit(1)
+			}
+		}
+		'-h', '--help', '-help' {
+			cmd_help([]) or { exit(1) }
 		}
 		else {
 			eprintln('a: unknown command `${cmd}`.')
@@ -26,16 +32,4 @@ fn main() {
 			exit(1)
 		}
 	}
-}
-
-fn print_usage() {
-	println('a - a CLI with built-in commands.')
-	println('')
-	println('Usage: a <command> [options]')
-	println('')
-	println('Commands:')
-	println('  top       Show processes (htop/btop alternative).')
-	println('  help      Show this help.')
-	println('')
-	println('Run `a top --help` for top options.')
 }

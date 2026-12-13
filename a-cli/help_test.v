@@ -1,0 +1,26 @@
+module main
+
+fn test_parse_help_topic_none() {
+	assert parse_help_topic([]) or { panic(err) } == ''
+}
+
+fn test_parse_help_topic_command() {
+	assert parse_help_topic(['top']) or { panic(err) } == 'top'
+	assert parse_help_topic(['TOP']) or { panic(err) } == 'top'
+	assert parse_help_topic(['help']) or { panic(err) } == 'help'
+}
+
+fn test_parse_help_topic_flags() {
+	assert parse_help_topic(['-h']) or { panic(err) } == ''
+	assert parse_help_topic(['--help']) or { panic(err) } == ''
+}
+
+fn test_parse_help_topic_unknown() {
+	_ := parse_help_topic(['bogus']) or { return }
+	assert false, 'expected parse_help_topic to fail'
+}
+
+fn test_parse_help_topic_too_many() {
+	_ := parse_help_topic(['top', 'extra']) or { return }
+	assert false, 'expected parse_help_topic to fail'
+}

@@ -1,0 +1,81 @@
+module main
+
+fn cmd_help(args []string) ! {
+	topic := parse_help_topic(args)!
+	match topic {
+		'' {
+			print_help_index()
+		}
+		'top' {
+			print_top_help()
+		}
+		'help' {
+			print_help_help()
+		}
+		else {
+			return error('unknown help topic `${topic}`.')
+		}
+	}
+}
+
+fn parse_help_topic(args []string) !string {
+	if args.len == 0 {
+		return ''
+	}
+	if args.len > 1 {
+		return error('too many arguments.')
+	}
+	topic := args[0].to_lower()
+	match topic {
+		'top', 'help' {
+			return topic
+		}
+		'-h', '--help', '-help' {
+			return ''
+		}
+		else {
+			return error('unknown help topic `${args[0]}`.')
+		}
+	}
+}
+
+fn print_help_index() {
+	println('a - a CLI with built-in commands.')
+	println('Built for Linux.')
+	println('')
+	println('Usage: a <command> [options]')
+	println('       a help [command]')
+	println('')
+	println('Commands:')
+	println('  top       Show processes (htop/btop alternative).')
+	println('  help      Show help for a or for a command.')
+	println('')
+	println('Examples:')
+	println('  a top              Open the interactive process viewer.')
+	println('  a top --once       Print one process snapshot.')
+	println('  a top --tree       Open the viewer in tree mode.')
+	println('  a top --sort mem   Sort processes by memory use.')
+	println('  a help top         Show the full top manual.')
+	println('')
+	println('Getting help:')
+	println('  a help             Show this page.')
+	println('  a help <command>   Show help for one command.')
+	println('  a <command> --help Same thing, from the command side.')
+	println('')
+	println('Tips:')
+	println('  Run `a top --help` for top keys and options.')
+	println('  Exit code is 1 when a command fails.')
+}
+
+fn print_help_help() {
+	println('a help - Show help.')
+	println('')
+	println('Usage: a help [command]')
+	println('')
+	println('With no argument, a help shows the command list.')
+	println('With a command name, a help shows full help for that command.')
+	println('')
+	println('Examples:')
+	println('  a help')
+	println('  a help top')
+}
