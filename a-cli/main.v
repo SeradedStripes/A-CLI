@@ -1,30 +1,32 @@
 module main
 
 import os
+import top
+import help
 
 fn main() {
 	args := os.args[1..]
 	if args.len == 0 {
-		cmd_help([]) or { exit(1) }
+		help.cmd_help([]) or { exit(1) }
 		return
 	}
 	cmd := args[0]
 	rest := args[1..]
 	match cmd {
 		'top' {
-			cmd_top(rest) or {
+			top.cmd_top(rest) or {
 				eprintln('a top: ${err}')
 				exit(1)
 			}
 		}
 		'help' {
-			cmd_help(rest) or {
+			help.cmd_help(rest) or {
 				eprintln('a help: ${err}')
 				exit(1)
 			}
 		}
 		'-h', '--help', '-help' {
-			cmd_help([]) or { exit(1) }
+			help.cmd_help([]) or { exit(1) }
 		}
 		else {
 			eprintln('a: unknown command `${cmd}`.')

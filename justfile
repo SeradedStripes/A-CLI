@@ -17,7 +17,7 @@ top-once: build
     ./{{BIN}} top --once
 
 fmt:
-    v fmt -w {{SRC}}/*.v
+    v fmt -w {{SRC}}/
 
 vet:
     v vet {{SRC}}/

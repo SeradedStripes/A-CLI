@@ -1,13 +1,16 @@
-module main
+module help
 
-fn cmd_help(args []string) ! {
+import top
+
+// cmd_help runs the help command.
+pub fn cmd_help(args []string) ! {
 	topic := parse_help_topic(args)!
 	match topic {
 		'' {
 			print_help_index()
 		}
 		'top' {
-			print_top_help()
+			top.print_top_help()
 		}
 		'help' {
 			print_help_help()

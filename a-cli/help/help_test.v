@@ -1,4 +1,4 @@
-module main
+module help
 
 fn test_parse_help_topic_none() {
 	assert parse_help_topic([]) or { panic(err) } == ''

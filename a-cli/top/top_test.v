@@ -1,4 +1,4 @@
-module main
+module top
 
 fn test_parse_proc_stat() {
 	content := '1234 (my (weird) prog) S 999 1234 1234 0 -1 4194560 100 0 0 0 150 50 0 0 20 0 3 0 5000 20000000 500 18446744073709551615 1 1 0 0 0 0'
