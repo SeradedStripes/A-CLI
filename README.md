@@ -11,6 +11,7 @@ A CLI is for linux.
 - Built in actually useful help command (a help)
 - LOC counter with support for a bunch of languages (a loc)
 - Fastfetch/Neofetch alternative (a fetch)
+- Image outputs using external Apis (see in help command)
 - More soon!
 
 ## Stack
