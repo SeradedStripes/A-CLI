@@ -1,6 +1,7 @@
 module help
 
 import top
+import scc
 
 // cmd_help runs the help command.
 pub fn cmd_help(args []string) ! {
@@ -11,6 +12,9 @@ pub fn cmd_help(args []string) ! {
 		}
 		'top' {
 			top.print_top_help()
+		}
+		'scc' {
+			scc.print_scc_help()
 		}
 		'help' {
 			print_help_help()
@@ -30,7 +34,7 @@ fn parse_help_topic(args []string) !string {
 	}
 	topic := args[0].to_lower()
 	match topic {
-		'top', 'help' {
+		'top', 'scc', 'help' {
 			return topic
 		}
 		'-h', '--help', '-help' {
@@ -51,6 +55,7 @@ fn print_help_index() {
 	println('')
 	println('Commands:')
 	println('  top       Show processes (htop/btop alternative).')
+	println('  scc       Count source lines by language.')
 	println('  help      Show help for a or for a command.')
 	println('')
 	println('Examples:')
@@ -59,6 +64,7 @@ fn print_help_index() {
 	println('  a top --tree       Open the viewer in tree mode.')
 	println('  a top --sort mem   Sort processes by memory use.')
 	println('  a help top         Show the full top manual.')
+	println('  a scc a-cli/top    Count lines in the top package.')
 	println('')
 	println('Getting help:')
 	println('  a help             Show this page.')

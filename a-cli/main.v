@@ -3,6 +3,7 @@ module main
 import os
 import top
 import help
+import scc
 
 fn main() {
 	args := os.args[1..]
@@ -16,6 +17,12 @@ fn main() {
 		'top' {
 			top.cmd_top(rest) or {
 				eprintln('a top: ${err}')
+				exit(1)
+			}
+		}
+		'scc' {
+			scc.cmd_scc(rest) or {
+				eprintln('a scc: ${err}')
 				exit(1)
 			}
 		}

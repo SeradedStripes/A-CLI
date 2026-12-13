@@ -8,6 +8,7 @@ fn test_parse_help_topic_command() {
 	assert parse_help_topic(['top']) or { panic(err) } == 'top'
 	assert parse_help_topic(['TOP']) or { panic(err) } == 'top'
 	assert parse_help_topic(['help']) or { panic(err) } == 'help'
+	assert parse_help_topic(['scc']) or { panic(err) } == 'scc'
 }
 
 fn test_parse_help_topic_flags() {
