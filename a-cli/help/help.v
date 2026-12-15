@@ -2,6 +2,7 @@ module help
 
 import top
 import scc
+import fetch
 
 // cmd_help runs the help command.
 pub fn cmd_help(args []string) ! {
@@ -15,6 +16,9 @@ pub fn cmd_help(args []string) ! {
 		}
 		'scc' {
 			scc.print_scc_help()
+		}
+		'fetch' {
+			fetch.print_fetch_help()
 		}
 		'help' {
 			print_help_help()
@@ -34,7 +38,7 @@ fn parse_help_topic(args []string) !string {
 	}
 	topic := args[0].to_lower()
 	match topic {
-		'top', 'scc', 'help' {
+		'top', 'scc', 'fetch', 'help' {
 			return topic
 		}
 		'-h', '--help', '-help' {
@@ -54,8 +58,9 @@ fn print_help_index() {
 	println('       a help [command]')
 	println('')
 	println('Commands:')
-	println('  top       Show processes (htop/btop alternative).')
+	println('  top       Show processes.')
 	println('  scc       Count source lines by language.')
+	println('  fetch     Show system info.')
 	println('  help      Show help for a or for a command.')
 	println('')
 	println('Examples:')

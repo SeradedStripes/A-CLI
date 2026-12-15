@@ -4,6 +4,7 @@ import os
 import top
 import help
 import scc
+import fetch
 
 fn main() {
 	args := os.args[1..]
@@ -23,6 +24,12 @@ fn main() {
 		'scc' {
 			scc.cmd_scc(rest) or {
 				eprintln('a scc: ${err}')
+				exit(1)
+			}
+		}
+		'fetch' {
+			fetch.cmd_fetch(rest) or {
+				eprintln('a fetch: ${err}')
 				exit(1)
 			}
 		}
