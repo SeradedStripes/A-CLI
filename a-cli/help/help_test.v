@@ -13,6 +13,7 @@ fn test_parse_help_topic_command() {
 	assert parse_help_topic(['image']) or { panic(err) } == 'image'
 	assert parse_help_topic(['hash']) or { panic(err) } == 'hash'
 	assert parse_help_topic(['b64']) or { panic(err) } == 'b64'
+	assert parse_help_topic(['ports']) or { panic(err) } == 'ports'
 }
 
 fn test_parse_help_topic_flags() {

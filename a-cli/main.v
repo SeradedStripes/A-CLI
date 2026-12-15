@@ -8,6 +8,7 @@ import fetch
 import image
 import hash
 import b64
+import ports
 
 fn main() {
 	args := os.args[1..]
@@ -51,6 +52,12 @@ fn main() {
 		'b64' {
 			b64.cmd_b64(rest) or {
 				eprintln('a b64: ${err}')
+				exit(1)
+			}
+		}
+		'ports' {
+			ports.cmd_ports(rest) or {
+				eprintln('a ports: ${err}')
 				exit(1)
 			}
 		}

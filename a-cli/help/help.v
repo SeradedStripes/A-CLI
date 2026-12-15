@@ -6,6 +6,7 @@ import fetch
 import image
 import hash
 import b64
+import ports
 
 // cmd_help runs the help command.
 pub fn cmd_help(args []string) ! {
@@ -32,6 +33,9 @@ pub fn cmd_help(args []string) ! {
 		'b64' {
 			b64.print_b64_help()
 		}
+		'ports' {
+			ports.print_ports_help()
+		}
 		'help' {
 			print_help_help()
 		}
@@ -50,7 +54,7 @@ fn parse_help_topic(args []string) !string {
 	}
 	topic := args[0].to_lower()
 	match topic {
-		'top', 'scc', 'fetch', 'image', 'hash', 'b64', 'help' {
+		'top', 'scc', 'fetch', 'image', 'hash', 'b64', 'ports', 'help' {
 			return topic
 		}
 		'-h', '--help', '-help' {
@@ -76,6 +80,7 @@ fn print_help_index() {
 	println('  image     Show a random image of a subject.')
 	println('  hash      Print md5/sha hashes of files or text.')
 	println('  b64       Base64 encode and decode text or files.')
+	println('  ports     List listening ports with their processes.')
 	println('  help      Show help for a or for a command.')
 	println('')
 	println('Examples:')
