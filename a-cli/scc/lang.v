@@ -168,7 +168,38 @@ fn all_languages() []LangDef {
 			blocks:        [['/', '\\']]
 			delims:        '"'
 			keywords:      ['if', 'do', 'while', 'select', 'exec', 'update', 'delete', 'from', 'where', 'by']
-		}
+		},
+		LangDef{
+			name:					 'R'
+			extensions:    ['r', 'R', 'rdata', 'rds', 'rda']
+			shebangs:      ['Rscript']
+			line_comments: ['#']
+			delims:        '"\'`'
+			keywords:      ['if', 'else', 'repeat', 'while', 'function', 'for', 'in', 'next', 'break', 'switch']
+		},
+		LangDef{
+			name:					 'S'
+			extensions:    ['s', 'S', 'q']
+			line_comments: ['#']
+			delims:        '"\''
+			keywords:      ['if', 'else', 'for', 'while', 'repeat', 'function', 'return', 'next', 'break']
+		},
+		LangDef{
+			name:          'T' // Yale Scheme/Lisp dialect
+			extensions:    ['t']
+			line_comments: [';']
+			blocks:        [['#|', '|#']]
+			delims:        '"'
+			keywords:      ['define', 'lambda', 'let', 'let*', 'letrec', 'if', 'cond', 'case', 'do', 'begin', 'set!', 'object', 'operation']
+		},
+		LangDef{
+			name:					 'U' // C-like language
+			extensions:    ['u']
+			line_comments: ['//']
+			blocks:        [['/*', '*/']]
+			delims:        '"\''
+			keywords:      ['if', 'else', 'for', 'while', 'return']
+		},
 		LangDef{
 			name:          'V'
 			extensions:    ['v', 'vv', 'vsh']
@@ -177,6 +208,32 @@ fn all_languages() []LangDef {
 			delims:        '"`'
 			raw_delims:    '`'
 			keywords:      ['if', 'for', 'match']
+		},
+		Langdef{
+			name:					 'W' // Viktor Toth's keywordless C-like language
+			extensions:    ['w']
+			line_comments: ['//']
+			blocks:        [['/*', '*/']]
+			delims:        '"\''
+		},
+		LangDef{
+			name:          'X' // Experimental / DSL languages
+			extensions:    ['x']
+			line_comments: ['//']
+			blocks:        [['/*', '*/']]
+			delims:        '"\''
+		},
+		LangDef{
+			name:          'Y' // Chained / esoteric language
+			extensions:    ['y']
+			delims:        '"'
+		},
+		LangDef{
+			name:          'Z' // Z notation & tiny functional Z
+			extensions:    ['z', 'zed', 'tex']
+			line_comments: ['%', '--']
+			delims:        '"'
+			keywords:      ['if', 'then', 'else', 'let', 'in', 'where']
 		},
 	]
 }
