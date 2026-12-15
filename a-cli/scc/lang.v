@@ -28,7 +28,7 @@ fn all_languages() []LangDef {
 			delims:				 '"\''
 			keywords:			 ['auto', 'extrn', 'if', 'else', 'while', 'switch', 'case', 'default', 'goto', 'return']
 		},
-		LangDev{
+		LangDef{
 			name:					 'C'
 			extensions:		 ['c', 'h']
 			line_comments: ['//']
@@ -37,20 +37,34 @@ fn all_languages() []LangDef {
 			keywords:			 ['if', 'for', 'while', 'switch', 'case']
 		},
 		LangDef{
-			name:					 'C++'
-			extensions:		 ['cpp', 'cc', 'cxx', 'c++', 'C', 'hpp', 'hh', 'hxx']
-			line_comments: ['//']
-			blocks:				 [['/*', '*/']]
-			delims:				 '"\''
-			keywords:			 ['if', 'else', 'for', 'while', 'do', 'switch', 'case', 'default', 'break', 'continue', 'return', 'goto', 'struct', 'union', 'enum', 'typedef']
-		},
-		LangDef{
 			name:					 "Ć"
 			extensions:		 ['ci']
 			line_comments: ['//']
 			blocks:				 [['/*', '*/']]
 			delims:				 '"\''
 			keywords:			 ['if', 'else', 'for', 'foreach', 'while', 'do', 'switch', 'case', 'default', 'break', 'continue', 'return', 'throw', 'class', 'enum']
+		},
+		LangDef{
+			name:       'CSS'
+			extensions: ['css']
+			blocks:     [['/*', '*/']]
+			delims:     '"\''
+		},
+		LangDef{
+			name:          'C#'
+			extensions:    ['cs']
+			line_comments: ['//']
+			blocks:        [['/*', '*/']]
+			delims:        '"\''
+			keywords:      ['if', 'for', 'foreach', 'while', 'switch', 'case', 'when', 'catch']
+		},
+		LangDef{
+			name:					 'C++'
+			extensions:		 ['cpp', 'cc', 'cxx', 'c++', 'C', 'hpp', 'hh', 'hxx']
+			line_comments: ['//']
+			blocks:				 [['/*', '*/']]
+			delims:				 '"\''
+			keywords:			 ['if', 'else', 'for', 'while', 'do', 'switch', 'case', 'default', 'break', 'continue', 'return', 'goto', 'struct', 'union', 'enum', 'typedef']
 		},
 		LangDef{
 			name:					 'D'
@@ -85,10 +99,31 @@ fn all_languages() []LangDef {
 			delims:				 '"'
 		},
 		LangDef{
+			name:          'Git'
+			filenames:     ['.gitignore', '.gitattributes', '.gitmodules']
+			line_comments: ['#']
+		},
+		LangDef{
+			name:          'Go'
+			extensions:    ['go']
+			shebangs:      ['go']
+			line_comments: ['//']
+			blocks:        [['/*', '*/']]
+			delims:        '"\'`'
+			raw_delims:    '`'
+			keywords:      ['if', 'for', 'switch', 'case']
+		},
+		LangDef{
 			name:				 	 'H' // Experimental / Art Languages (H & h)
 			extensions:    ['h']
 			line_comments: ['//', '#']
 			delims:				 '"\''
+		},
+		LangDef{
+			name:       'HTML'
+			extensions: ['html', 'htm']
+			blocks:     [['<!--', '-->']]
+			delims:     '"\''
 		},
 		LangDef{
 			name:					 'I' // J-inspired Array Language
@@ -105,6 +140,44 @@ fn all_languages() []LangDef {
 			keywords:			 ['if.', 'do.', 'else.', 'elseif.', 'end.', 'while.', 'whilst.', 'for.', 'select.', 'case.', 'fcase.', 'try.', 'catch.', 'return.', 'throw.']
 		},
 		LangDef{
+			name:          'Java'
+			extensions:    ['java']
+			line_comments: ['//']
+			blocks:        [['/*', '*/']]
+			delims:        '"\''
+			keywords:      ['if', 'for', 'while', 'switch', 'case', 'catch']
+		},
+		LangDef{
+			name:          'JavaScript'
+			extensions:    ['js', 'mjs', 'cjs', 'jsx']
+			shebangs:      ['node', 'deno', 'bun']
+			line_comments: ['//']
+			blocks:        [['/*', '*/']]
+			delims:        '"\'`'
+			raw_delims:    '`'
+			keywords:      ['if', 'for', 'while', 'switch', 'case', 'catch']
+		},
+		LangDef{
+			name:       'JSON'
+			extensions: ['json']
+			delims:     '"'
+		},
+		LangDef{
+			name:          'JSON5'
+			extensions:    ['json5']
+			line_comments: ['//']
+			blocks:        [['/*', '*/']]
+			delims:        '"\''
+		},
+		LangDef{
+			name:          'Just'
+			filenames:     ['justfile', 'Justfile', '.justfile']
+			line_comments: ['#']
+			delims:        '"\''
+			raw_delims:    "'"
+			keywords:      ['if']
+		},
+		LangDef{
 			name:					 'K'
 			extensions:    ['k']
 			shebangs:      ['k']
@@ -114,12 +187,29 @@ fn all_languages() []LangDef {
 			keywords:			 ['if', 'do', 'while']
 		},
 		LangDef{
+			name:          'Kotlin'
+			extensions:    ['kt', 'kts']
+			line_comments: ['//']
+			blocks:        [['/*', '*/']]
+			delims:        '"\''
+			keywords:      ['if', 'for', 'while', 'when', 'catch']
+		},
+		LangDef{
 			name:					 'L' // L (Little/TCL-C hybird) & Lisp subset variants
 			extensions:    ['l']
 			line_comments: ['//', '#']
 			blocks:        [['/*', '*/']]
 			delims:				 '"\''
 			keywords:      ['if', 'else', 'for', 'foreach', 'while', 'do', 'switch', 'case', 'default', 'break', 'continue', 'return', 'struct', 'typedef']
+		},
+		LangDef{
+			name:          'Lua'
+			extensions:    ['lua']
+			shebangs:      ['lua']
+			line_comments: ['--']
+			blocks:        [['--[[', ']]']]
+			delims:        '"\''
+			keywords:      ['if', 'for', 'while', 'repeat']
 		},
 		LangDef{
 			name:					 'M' // MUMPS
@@ -138,23 +228,64 @@ fn all_languages() []LangDef {
 			keywords:      ['let', 'in', 'if', 'then', 'else', 'try', 'otherwise', 'each', 'error', 'section', 'shared', 'type']
 		},
 		LangDef{
+			name:          'Make'
+			extensions:    ['mk']
+			filenames:     ['Makefile', 'makefile', 'GNUmakefile']
+			shebangs:      ['make']
+			line_comments: ['#']
+			delims:        '"\''
+			keywords:      ['ifeq', 'ifneq', 'for']
+		},
+		LangDef{
+			name:       'Markdown'
+			extensions: ['md', 'markdown', 'mkd']
+			blocks:     [['<!--', '-->']]
+		},
+		LangDef{
 			name:          'N' // Neural Network specification DSL
 			extensions:    ['n']
 			line_comments: ['//']
 			blocks:        [['/*', '*/']]
 			delims:        '"\''
 		},
-		Langdef{
+		LangDef{
 			name:					 'O' // Stack-based esoteric gold language
 			extensions:    ['o']
 			delims:        '"\''
 		},
-		Langdef{
+		LangDef{
 			name:					 'P' // Microsoft state-machine modeling language
 			extensions:    ['p']
 			line_comments: ['//']
 			blocks:        [['/*', '*/']]
 			keywords:      ['machine', 'start', 'state', 'hot', 'cold', 'on', 'do', 'goto', 'push', 'pop', 'entry', 'exit', 'if', 'else', 'while', 'return', 'send', 'raise', 'announce', 'receive', 'case', 'new', 'fun', 'event', 'type', 'enum', 'spec']
+		},
+		LangDef{
+			name:          'Perl'
+			extensions:    ['pl', 'pm', 't']
+			shebangs:      ['perl']
+			line_comments: ['#']
+			blocks:        [['=pod', '=cut'], ['=begin', '=cut'], ['=head1', '=cut']]
+			delims:        '"\''
+			keywords:      ['if', 'elsif', 'for', 'while', 'until', 'given', 'when']
+		},
+		LangDef{
+			name:          'PHP'
+			extensions:    ['php']
+			shebangs:      ['php']
+			line_comments: ['//', '#']
+			blocks:        [['/*', '*/']]
+			delims:        '"\''
+			keywords:      ['if', 'elseif', 'for', 'foreach', 'while', 'switch', 'case', 'catch']
+		},
+		LangDef{
+			name:          'Python'
+			extensions:    ['py', 'pyw', 'pyi']
+			shebangs:      ['python']
+			line_comments: ['#']
+			blocks:        [['"""', '"""'], ["'''", "'''"]]
+			delims:        '"\''
+			keywords:      ['if', 'elif', 'for', 'while', 'except']
 		},
 		LangDef{
 			name:					 'P′′' // Böhm's minimal Turing-complete language
@@ -178,11 +309,62 @@ fn all_languages() []LangDef {
 			keywords:      ['if', 'else', 'repeat', 'while', 'function', 'for', 'in', 'next', 'break', 'switch']
 		},
 		LangDef{
+			name:          'Ruby'
+			extensions:    ['rb', 'rake', 'gemspec', 'ru']
+			filenames:     ['Rakefile', 'Gemfile']
+			shebangs:      ['ruby']
+			line_comments: ['#']
+			blocks:        [['=begin', '=cut']]
+			delims:        '"\''
+			keywords:      ['if', 'unless', 'elsif', 'for', 'while', 'until', 'case', 'when', 'rescue']
+		},
+		LangDef{
+			name:          'Rust'
+			extensions:    ['rs']
+			line_comments: ['//']
+			blocks:        [['/*', '*/']]
+			delims:        '"\''
+			keywords:      ['if', 'for', 'while', 'match']
+		},
+		LangDef{
 			name:					 'S'
 			extensions:    ['s', 'S', 'q']
 			line_comments: ['#']
 			delims:        '"\''
 			keywords:      ['if', 'else', 'for', 'while', 'repeat', 'function', 'return', 'next', 'break']
+		},
+		LangDef{
+			name:          'SCSS'
+			extensions:    ['scss', 'sass']
+			line_comments: ['//']
+			blocks:        [['/*', '*/']]
+			delims:        '"\''
+			keywords:      ['if', 'for', 'each', 'while']
+		},
+		LangDef{
+			name:          'Shell'
+			extensions:    ['sh', 'bash', 'zsh', 'fish']
+			shebangs:      ['sh', 'bash', 'zsh', 'fish', 'dash', 'ksh']
+			line_comments: ['#']
+			delims:        '"\''
+			raw_delims:    "'"
+			keywords:      ['if', 'elif', 'for', 'while', 'until', 'case']
+		},
+		LangDef{
+			name:          'SQL'
+			extensions:    ['sql']
+			line_comments: ['--']
+			blocks:        [['/*', '*/']]
+			delims:        '"\''
+			keywords:      ['if', 'while', 'case', 'when']
+		},
+		LangDef{
+			name:          'Swift'
+			extensions:    ['swift']
+			line_comments: ['//']
+			blocks:        [['/*', '*/']]
+			delims:        '"\''
+			keywords:      ['if', 'for', 'while', 'switch', 'case', 'catch', 'guard']
 		},
 		LangDef{
 			name:          'T' // Yale Scheme/Lisp dialect
@@ -191,6 +373,21 @@ fn all_languages() []LangDef {
 			blocks:        [['#|', '|#']]
 			delims:        '"'
 			keywords:      ['define', 'lambda', 'let', 'let*', 'letrec', 'if', 'cond', 'case', 'do', 'begin', 'set!', 'object', 'operation']
+		},
+		LangDef{
+			name:          'TOML'
+			extensions:    ['toml']
+			line_comments: ['#']
+			delims:        '"\''
+		},
+		LangDef{
+			name:          'TypeScript'
+			extensions:    ['ts', 'tsx', 'mts', 'cts']
+			line_comments: ['//']
+			blocks:        [['/*', '*/']]
+			delims:        '"\'`'
+			raw_delims:    '`'
+			keywords:      ['if', 'for', 'while', 'switch', 'case', 'catch']
 		},
 		LangDef{
 			name:					 'U' // C-like language
@@ -209,7 +406,7 @@ fn all_languages() []LangDef {
 			raw_delims:    '`'
 			keywords:      ['if', 'for', 'match']
 		},
-		Langdef{
+		LangDef{
 			name:					 'W' // Viktor Toth's keywordless C-like language
 			extensions:    ['w']
 			line_comments: ['//']
@@ -224,9 +421,21 @@ fn all_languages() []LangDef {
 			delims:        '"\''
 		},
 		LangDef{
+			name:       'XML'
+			extensions: ['xml', 'xsl', 'svg', 'plist']
+			blocks:     [['<!--', '-->']]
+			delims:     '"\''
+		},
+		LangDef{
 			name:          'Y' // Chained / esoteric language
 			extensions:    ['y']
 			delims:        '"'
+		},
+		LangDef{
+			name:          'YAML'
+			extensions:    ['yml', 'yaml']
+			line_comments: ['#']
+			delims:        '"\''
 		},
 		LangDef{
 			name:          'Z' // Z notation & tiny functional Z
