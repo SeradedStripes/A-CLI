@@ -7,7 +7,7 @@ default:
 build:
     v -o {{BIN}} {{SRC}}/
 
-run +args="":
+run +args="": build
     ./{{BIN}} {{args}}
 
 top: build

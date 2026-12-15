@@ -3,6 +3,7 @@ module help
 import top
 import scc
 import fetch
+import image
 
 // cmd_help runs the help command.
 pub fn cmd_help(args []string) ! {
@@ -19,6 +20,9 @@ pub fn cmd_help(args []string) ! {
 		}
 		'fetch' {
 			fetch.print_fetch_help()
+		}
+		'image' {
+			image.print_image_help()
 		}
 		'help' {
 			print_help_help()
@@ -38,7 +42,7 @@ fn parse_help_topic(args []string) !string {
 	}
 	topic := args[0].to_lower()
 	match topic {
-		'top', 'scc', 'fetch', 'help' {
+		'top', 'scc', 'fetch', 'image', 'help' {
 			return topic
 		}
 		'-h', '--help', '-help' {
@@ -61,6 +65,7 @@ fn print_help_index() {
 	println('  top       Show processes.')
 	println('  scc       Count source lines by language.')
 	println('  fetch     Show system info.')
+	println('  image     Show a random image of a subject.')
 	println('  help      Show help for a or for a command.')
 	println('')
 	println('Examples:')

@@ -10,6 +10,7 @@ fn test_parse_help_topic_command() {
 	assert parse_help_topic(['help']) or { panic(err) } == 'help'
 	assert parse_help_topic(['scc']) or { panic(err) } == 'scc'
 	assert parse_help_topic(['fetch']) or { panic(err) } == 'fetch'
+	assert parse_help_topic(['image']) or { panic(err) } == 'image'
 }
 
 fn test_parse_help_topic_flags() {

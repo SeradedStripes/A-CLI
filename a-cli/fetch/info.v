@@ -112,13 +112,6 @@ fn base_of(path string) string {
 	return path[idx + 1..]
 }
 
-fn pretty_comm(comm string, table map[string]string) string {
-	if comm in table {
-		return table[comm]
-	}
-	return ''
-}
-
 fn first_comm_match(comms []string, table map[string]string) string {
 	for comm in comms {
 		if comm in table {

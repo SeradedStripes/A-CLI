@@ -5,6 +5,7 @@ import top
 import help
 import scc
 import fetch
+import image
 
 fn main() {
 	args := os.args[1..]
@@ -30,6 +31,12 @@ fn main() {
 		'fetch' {
 			fetch.cmd_fetch(rest) or {
 				eprintln('a fetch: ${err}')
+				exit(1)
+			}
+		}
+		'image' {
+			image.cmd_image(rest) or {
+				eprintln('a image: ${err}')
 				exit(1)
 			}
 		}
