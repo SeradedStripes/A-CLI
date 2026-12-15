@@ -6,6 +6,8 @@ import help
 import scc
 import fetch
 import image
+import hash
+import b64
 
 fn main() {
 	args := os.args[1..]
@@ -37,6 +39,18 @@ fn main() {
 		'image' {
 			image.cmd_image(rest) or {
 				eprintln('a image: ${err}')
+				exit(1)
+			}
+		}
+		'hash' {
+			hash.cmd_hash(rest) or {
+				eprintln('a hash: ${err}')
+				exit(1)
+			}
+		}
+		'b64' {
+			b64.cmd_b64(rest) or {
+				eprintln('a b64: ${err}')
 				exit(1)
 			}
 		}

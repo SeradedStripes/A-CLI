@@ -11,6 +11,8 @@ fn test_parse_help_topic_command() {
 	assert parse_help_topic(['scc']) or { panic(err) } == 'scc'
 	assert parse_help_topic(['fetch']) or { panic(err) } == 'fetch'
 	assert parse_help_topic(['image']) or { panic(err) } == 'image'
+	assert parse_help_topic(['hash']) or { panic(err) } == 'hash'
+	assert parse_help_topic(['b64']) or { panic(err) } == 'b64'
 }
 
 fn test_parse_help_topic_flags() {

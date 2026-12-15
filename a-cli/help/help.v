@@ -4,6 +4,8 @@ import top
 import scc
 import fetch
 import image
+import hash
+import b64
 
 // cmd_help runs the help command.
 pub fn cmd_help(args []string) ! {
@@ -24,6 +26,12 @@ pub fn cmd_help(args []string) ! {
 		'image' {
 			image.print_image_help()
 		}
+		'hash' {
+			hash.print_hash_help()
+		}
+		'b64' {
+			b64.print_b64_help()
+		}
 		'help' {
 			print_help_help()
 		}
@@ -42,7 +50,7 @@ fn parse_help_topic(args []string) !string {
 	}
 	topic := args[0].to_lower()
 	match topic {
-		'top', 'scc', 'fetch', 'image', 'help' {
+		'top', 'scc', 'fetch', 'image', 'hash', 'b64', 'help' {
 			return topic
 		}
 		'-h', '--help', '-help' {
@@ -66,6 +74,8 @@ fn print_help_index() {
 	println('  scc       Count source lines by language.')
 	println('  fetch     Show system info.')
 	println('  image     Show a random image of a subject.')
+	println('  hash      Print md5/sha hashes of files or text.')
+	println('  b64       Base64 encode and decode text or files.')
 	println('  help      Show help for a or for a command.')
 	println('')
 	println('Examples:')
