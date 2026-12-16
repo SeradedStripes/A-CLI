@@ -22,6 +22,12 @@ fn all_languages() []LangDef {
 			keywords:      ['if', 'else', 'while', 'do', 'case']
 		},
 		LangDef{
+			name:          'Assembly'
+			extensions:    ['asm', 's', 'S']
+			line_comments: [';', '//', '#']
+			delims:        '"\''
+		},
+		LangDef{
 			name:       'B'
 			extensions: ['b']
 			blocks:     [['/*', '*/']]
@@ -98,12 +104,33 @@ fn all_languages() []LangDef {
 				'try', 'catch', 'finally', 'escape', 'return', 'bind', 'var']
 		},
 		LangDef{
+			name:          'Elixir'
+			extensions:    ['ex', 'exs']
+			line_comments: ['#']
+			delims:        '"\''
+			keywords:      ['if', 'case', 'for', 'cond', 'rescue']
+		},
+		LangDef{
+			name:          'Erlang'
+			extensions:    ['erl', 'hrl']
+			line_comments: ['%']
+			delims:        '"\''
+			keywords:      ['if', 'case', 'receive']
+		},
+		LangDef{
 			name:          'F'
 			extensions:    ['f90', 'f95', 'f']
 			line_comments: ['!']
 			delims:        '"\''
 			keywords:      ['program', 'module', 'subroutine', 'function', 'if', 'then', 'else',
 				'select', 'case', 'do', 'cycle', 'exit', 'return', 'stop']
+		},
+		LangDef{
+			name:          'Fortran'
+			extensions:    ['f', 'f90', 'f95', 'f03', 'f08', 'for']
+			line_comments: ['!']
+			delims:        '"\''
+			keywords:      ['if', 'for', 'while', 'select']
 		},
 		LangDef{
 			name:          'G' // LabVIEW G (Graphical) & G-code
@@ -132,6 +159,14 @@ fn all_languages() []LangDef {
 			extensions:    ['h']
 			line_comments: ['//', '#']
 			delims:        '"\''
+		},
+		LangDef{
+			name:          'Haskell'
+			extensions:    ['hs', 'lhs']
+			line_comments: ['--']
+			blocks:        [['{-', '-}']]
+			delims:        '"\''
+			keywords:      ['if', 'case']
 		},
 		LangDef{
 			name:       'HTML'
@@ -210,6 +245,14 @@ fn all_languages() []LangDef {
 			keywords:      ['if', 'for', 'while', 'when', 'catch']
 		},
 		LangDef{
+			name:          'Scala'
+			extensions:    ['scala', 'sc']
+			line_comments: ['//']
+			blocks:        [['/*', '*/']]
+			delims:        '"\''
+			keywords:      ['if', 'for', 'while', 'match', 'case']
+		},
+		LangDef{
 			name:          'L' // L (Little/TCL-C hybird) & Lisp subset variants
 			extensions:    ['l']
 			line_comments: ['//', '#']
@@ -272,6 +315,13 @@ fn all_languages() []LangDef {
 			delims:     '"\''
 		},
 		LangDef{
+			name:       'OCaml'
+			extensions: ['ml', 'mli']
+			blocks:     [['(*', '*)']]
+			delims:     '"\''
+			keywords:   ['if', 'for', 'while', 'match']
+		},
+		LangDef{
 			name:          'P' // Microsoft state-machine modeling language
 			extensions:    ['p']
 			line_comments: ['//']
@@ -279,6 +329,14 @@ fn all_languages() []LangDef {
 			keywords:      ['machine', 'start', 'state', 'hot', 'cold', 'on', 'do', 'goto', 'push',
 				'pop', 'entry', 'exit', 'if', 'else', 'while', 'return', 'send', 'raise', 'announce',
 				'receive', 'case', 'new', 'fun', 'event', 'type', 'enum', 'spec']
+		},
+		LangDef{
+			name:          'Pascal'
+			extensions:    ['pas', 'pp', 'inc']
+			line_comments: ['//']
+			blocks:        [['{', '}'], ['(*', '*)']]
+			delims:        "'"
+			keywords:      ['if', 'for', 'while', 'case']
 		},
 		LangDef{
 			name:          'Perl'
@@ -349,6 +407,13 @@ fn all_languages() []LangDef {
 			keywords:      ['if', 'for', 'while', 'match']
 		},
 		LangDef{
+			name:          'Zig'
+			extensions:    ['zig']
+			line_comments: ['//']
+			delims:        '"\''
+			keywords:      ['if', 'else', 'for', 'while', 'switch']
+		},
+		LangDef{
 			name:          'S'
 			extensions:    ['s', 'S', 'q']
 			line_comments: ['#']
@@ -363,6 +428,14 @@ fn all_languages() []LangDef {
 			blocks:        [['/*', '*/']]
 			delims:        '"\''
 			keywords:      ['if', 'for', 'each', 'while']
+		},
+		LangDef{
+			name:          'Scala'
+			extensions:    ['scala', 'sc']
+			line_comments: ['//']
+			blocks:        [['/*', '*/']]
+			delims:        '"\''
+			keywords:      ['if', 'for', 'while', 'match', 'catch']
 		},
 		LangDef{
 			name:          'Shell'
@@ -462,11 +535,11 @@ fn all_languages() []LangDef {
 			delims:        '"\''
 		},
 		LangDef{
-			name:          'Z' // Z notation & tiny functional Z
-			extensions:    ['z', 'zed', 'tex']
-			line_comments: ['%', '--']
-			delims:        '"'
-			keywords:      ['if', 'then', 'else', 'let', 'in', 'where']
+			name:          'Zig'
+			extensions:    ['zig']
+			line_comments: ['//']
+			delims:        '"\''
+			keywords:      ['if', 'for', 'while', 'switch', 'catch']
 		},
 	]
 }
