@@ -13,6 +13,7 @@ import lookup
 import output
 import plug
 import repl
+import speed
 
 // cmd_help runs the help command.
 pub fn cmd_help(args []string) ! {
@@ -60,6 +61,9 @@ pub fn cmd_help(args []string) ! {
 		'repl' {
 			repl.print_repl_help()
 		}
+		'speed' {
+			speed.print_speed_help()
+		}
 		'help' {
 			print_help_help()
 		}
@@ -79,7 +83,7 @@ fn parse_help_topic(args []string) !string {
 	topic := args[0].to_lower()
 	match topic {
 		'top', 'scc', 'fetch', 'image', 'hash', 'b64', 'ports', 'du', 'die', 'lookup', 'output',
-		'plug', 'repl', 'help' {
+		'plug', 'repl', 'speed', 'help' {
 			return topic
 		}
 		'-h', '--help', '-help' {
@@ -112,6 +116,7 @@ fn print_help_index() {
 	println('  output    Print a link.')
 	println('  plug      Print a link.')
 	println('  repl      Start an interactive prompt.')
+	println('  speed     Run a simple download speed test.')
 	println('  help      Show help for a or for a command.')
 	println('')
 	println('Examples:')

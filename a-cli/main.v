@@ -15,6 +15,7 @@ import lookup
 import output
 import plug
 import repl
+import speed
 
 fn main() {
 	args := os.args[1..]
@@ -100,6 +101,12 @@ fn main() {
 		'repl', 'interactive' {
 			repl.cmd_repl(rest) or {
 				eprintln('a repl: ${err}')
+				exit(1)
+			}
+		}
+		'speed' {
+			speed.cmd_speed(rest) or {
+				eprintln('a speed: ${err}')
 				exit(1)
 			}
 		}

@@ -20,6 +20,7 @@ fn test_parse_help_topic_command() {
 	assert parse_help_topic(['output']) or { panic(err) } == 'output'
 	assert parse_help_topic(['plug']) or { panic(err) } == 'plug'
 	assert parse_help_topic(['repl']) or { panic(err) } == 'repl'
+	assert parse_help_topic(['speed']) or { panic(err) } == 'speed'
 }
 
 fn test_parse_help_topic_flags() {
