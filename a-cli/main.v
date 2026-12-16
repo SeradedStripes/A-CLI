@@ -10,6 +10,7 @@ import hash
 import b64
 import ports
 import du
+import die
 
 fn main() {
 	args := os.args[1..]
@@ -65,6 +66,12 @@ fn main() {
 		'du' {
 			du.cmd_du(rest) or {
 				eprintln('a du: ${err}')
+				exit(1)
+			}
+		}
+		'die', 'dice' {
+			die.cmd_die(rest) or {
+				eprintln('a die: ${err}')
 				exit(1)
 			}
 		}
