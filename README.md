@@ -21,10 +21,6 @@ A CLI is for linux.
 
 Built in Vlang to be lightweight and efficient.
 
-## Install
-
-An install script will be added soon
-
 ## License
 
 A CLI is licensed under the Apache 2.0 License.
