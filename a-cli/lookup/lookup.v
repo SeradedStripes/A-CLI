@@ -19,11 +19,18 @@ pub fn cmd_lookup(args []string) ! {
 			word := rest.join(' ')
 			lookup_dict(word)!
 		}
+		'weather' {
+			if rest.len == 0 {
+				return error('missing place. usage: a lookup weather <place>')
+			}
+			place := rest.join(' ')
+			lookup_weather(place)!
+		}
 		'-h', '--help', '-help', 'help' {
 			print_lookup_help()
 		}
 		else {
-			return error('unknown lookup mode `${mode}`')
+			return error('unknown lookup mode `${mode}`.')
 		}
 	}
 }
@@ -90,7 +97,6 @@ fn lookup_dict(word string) ! {
 		}
 		println('')
 	}
-	// Extract first few definitions crudely
 	mut count := 0
 	mut search_from := 0
 	for count < 5 {
@@ -139,6 +145,48 @@ fn lookup_dict(word string) ! {
 	}
 }
 
+fn lookup_weather(place string) ! {
+	// wttr.in JSON format
+	encoded := place.replace(' ', '+')
+	url := 'https://wttr.in/${encoded}?format=j1'
+	resp := http_get(url) or { return error('failed to fetch weather: ${err}') }
+	if resp.status_code != 200 {
+		return error('weather service returned HTTP ${resp.status_code}.')
+	}
+	body := resp.body
+	temp := json_string_field(body, 'temp_C')
+	feels := json_string_field(body, 'FeelsLikeC')
+	humidity := json_string_field(body, 'humidity')
+	wind := json_string_field(body, 'windspeedKmph')
+	// weatherDesc is nested: "weatherDesc":[{"value":"..."}]
+	mut desc := ''
+	if idx := body.index('"weatherDesc"') {
+		rest := body[idx..]
+		if vidx := rest.index('"value"') {
+			desc = json_string_field(rest[vidx..], 'value')
+		}
+	}
+	if temp == '' && desc == '' {
+		return error('could not parse weather data for `${place}`.')
+	}
+	println('Weather for: ${place}')
+	if desc != '' {
+		println('Condition: ${desc}')
+	}
+	if temp != '' {
+		println('Temperature: ${temp}°C')
+	}
+	if feels != '' {
+		println('Feels like: ${feels}°C')
+	}
+	if humidity != '' {
+		println('Humidity: ${humidity}%')
+	}
+	if wind != '' {
+		println('Wind: ${wind} km/h')
+	}
+}
+
 // print_lookup_help prints the lookup manual.
 pub fn print_lookup_help() {
 	println('a lookup - Look up things by mode.')
@@ -147,8 +195,9 @@ pub fn print_lookup_help() {
 	println('')
 	println('Modes:')
 	println('  dict, dictionary <word>   Look up a word definition.')
+	println('  weather <place>           Show current weather for a place.')
 	println('')
 	println('Examples:')
 	println('  a lookup dict hello')
-	println('  a lookup dictionary "hello world"')
+	println('  a lookup weather "New York"')
 }
