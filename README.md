@@ -12,6 +12,7 @@ A CLI is for linux.
 - SCC (source code counter) with support for a bunch of languages (a scc)
 - Fastfetch/Neofetch alternative (a fetch)
 - Image outputs using external Apis (see in help command)
+- Hashing and base64 encoding commands
 - More soon!
 
 ## Stack
