@@ -9,6 +9,7 @@ import image
 import hash
 import b64
 import ports
+import du
 
 fn main() {
 	args := os.args[1..]
@@ -58,6 +59,12 @@ fn main() {
 		'ports' {
 			ports.cmd_ports(rest) or {
 				eprintln('a ports: ${err}')
+				exit(1)
+			}
+		}
+		'du' {
+			du.cmd_du(rest) or {
+				eprintln('a du: ${err}')
 				exit(1)
 			}
 		}
