@@ -9,6 +9,7 @@ import b64
 import ports
 import du
 import die
+import lookup
 
 // cmd_help runs the help command.
 pub fn cmd_help(args []string) ! {
@@ -44,6 +45,9 @@ pub fn cmd_help(args []string) ! {
 		'die' {
 			die.print_die_help()
 		}
+		'lookup' {
+			lookup.print_lookup_help()
+		}
 		'help' {
 			print_help_help()
 		}
@@ -62,7 +66,7 @@ fn parse_help_topic(args []string) !string {
 	}
 	topic := args[0].to_lower()
 	match topic {
-		'top', 'scc', 'fetch', 'image', 'hash', 'b64', 'ports', 'du', 'die', 'help' {
+		'top', 'scc', 'fetch', 'image', 'hash', 'b64', 'ports', 'du', 'die', 'lookup', 'help' {
 			return topic
 		}
 		'-h', '--help', '-help' {
@@ -91,6 +95,7 @@ fn print_help_index() {
 	println('  ports     List listening ports with their processes.')
 	println('  du        Interactive disk usage explorer.')
 	println('  die       Roll dice.')
+	println('  lookup    Look up things')
 	println('  help      Show help for a or for a command.')
 	println('')
 	println('Examples:')

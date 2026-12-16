@@ -16,6 +16,7 @@ fn test_parse_help_topic_command() {
 	assert parse_help_topic(['ports']) or { panic(err) } == 'ports'
 	assert parse_help_topic(['du']) or { panic(err) } == 'du'
 	assert parse_help_topic(['die']) or { panic(err) } == 'die'
+	assert parse_help_topic(['lookup']) or { panic(err) } == 'lookup'
 }
 
 fn test_parse_help_topic_flags() {

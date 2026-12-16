@@ -11,6 +11,7 @@ import b64
 import ports
 import du
 import die
+import lookup
 
 fn main() {
 	args := os.args[1..]
@@ -72,6 +73,12 @@ fn main() {
 		'die', 'dice' {
 			die.cmd_die(rest) or {
 				eprintln('a die: ${err}')
+				exit(1)
+			}
+		}
+		'lookup' {
+			lookup.cmd_lookup(rest) or {
+				eprintln('a lookup: ${err}')
 				exit(1)
 			}
 		}
