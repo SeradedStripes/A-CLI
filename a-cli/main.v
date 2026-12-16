@@ -12,6 +12,7 @@ import ports
 import du
 import die
 import lookup
+import output
 
 fn main() {
 	args := os.args[1..]
@@ -79,6 +80,12 @@ fn main() {
 		'lookup' {
 			lookup.cmd_lookup(rest) or {
 				eprintln('a lookup: ${err}')
+				exit(1)
+			}
+		}
+		'output' {
+			output.cmd_output(rest) or {
+				eprintln('a output: ${err}')
 				exit(1)
 			}
 		}
