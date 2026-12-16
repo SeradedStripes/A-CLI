@@ -14,6 +14,7 @@ import die
 import lookup
 import output
 import coolvideo
+import plug
 
 fn main() {
 	args := os.args[1..]
@@ -93,6 +94,12 @@ fn main() {
 		'coolvideo' {
 			coolvideo.cmd_coolvideo(rest) or {
 				eprintln('a coolvideo: ${err}')
+				exit(1)
+			}
+		}
+		'plug' {
+			plug.cmd_plug(rest) or {
+				eprintln('a plug: ${err}')
 				exit(1)
 			}
 		}
