@@ -14,6 +14,7 @@ import die
 import lookup
 import output
 import plug
+import repl
 
 fn main() {
 	args := os.args[1..]
@@ -93,6 +94,12 @@ fn main() {
 		'plug' {
 			plug.cmd_plug(rest) or {
 				eprintln('a plug: ${err}')
+				exit(1)
+			}
+		}
+		'repl', 'interactive' {
+			repl.cmd_repl(rest) or {
+				eprintln('a repl: ${err}')
 				exit(1)
 			}
 		}

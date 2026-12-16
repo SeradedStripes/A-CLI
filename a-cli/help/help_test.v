@@ -18,8 +18,8 @@ fn test_parse_help_topic_command() {
 	assert parse_help_topic(['die']) or { panic(err) } == 'die'
 	assert parse_help_topic(['lookup']) or { panic(err) } == 'lookup'
 	assert parse_help_topic(['output']) or { panic(err) } == 'output'
-	assert parse_help_topic(['coolvideo']) or { panic(err) } == 'coolvideo'
 	assert parse_help_topic(['plug']) or { panic(err) } == 'plug'
+	assert parse_help_topic(['repl']) or { panic(err) } == 'repl'
 }
 
 fn test_parse_help_topic_flags() {
