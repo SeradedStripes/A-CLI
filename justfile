@@ -28,7 +28,7 @@ test:
 check: vet test
 
 build-static:
-    v -prod -cc musl-gcc -o {{BIN}} {{SRC}}/
+    v -prod -cc musl-gcc -cflags "-static" -o {{BIN}} {{SRC}}/
 
 clean:
     rm -f {{BIN}} a
