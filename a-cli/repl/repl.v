@@ -14,6 +14,7 @@ import die
 import lookup
 import output
 import plug
+import speed
 
 // cmd_repl runs the repl command.
 pub fn cmd_repl(args []string) ! {
@@ -84,6 +85,9 @@ fn run_cmd(cmd string, rest []string) {
 		}
 		'plug' {
 			plug.cmd_plug(rest) or { eprintln('a plug: ${err}') }
+		}
+		'speed' {
+			speed.cmd_speed(rest) or { eprintln('a speed: ${err}') }
 		}
 		'help' {
 			help.cmd_help(rest) or { eprintln('a help: ${err}') }
