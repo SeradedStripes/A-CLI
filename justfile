@@ -5,7 +5,7 @@ default:
     @just --list
 
 build:
-    v -o {{BIN}} {{SRC}}/
+    v -prod -o {{BIN}} {{SRC}}/
 
 run +args="": build
     ./{{BIN}} {{args}}
@@ -26,6 +26,9 @@ test:
     v test {{SRC}}/
 
 check: vet test
+
+build-static:
+    v -prod -cc musl-gcc -o {{BIN}} {{SRC}}/
 
 clean:
     rm -f {{BIN}} a
