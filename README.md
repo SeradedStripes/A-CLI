@@ -17,9 +17,26 @@ A CLI is for linux.
 - Rolling of dice without NdM support (a die/dice)
 - And More!
 
+## Why it was made
+
+I use a lot of commands daily, and these require a bunch of packages. A CLI solves this issue by containing what I need in itself with some added features that I thought would be cool.
+
+Overall its just a utils/fun CLI and works to the best of its ability.
+
+## Usage
+
+Download the binary from releases then either run the binary in your terminal to use it, or add it to your path.
+
+The help command outlines what commands it has, like a help command should.
+![](help-image.png)
+
 ## Stack
 
 Built in Vlang to be lightweight and efficient.
+
+## AI
+
+This project did use AI, mainly auto complete, but opencode was used for parts I needed help with or didn't want to waste time on manually.
 
 ## License
 
