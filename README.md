@@ -13,6 +13,8 @@ A CLI is for linux.
 - Fastfetch/Neofetch alternative (a fetch)
 - Image outputs using external Apis (see in help command)
 - Hashing and base64 encoding commands
+- Built in NCDU alternative (a du)
+- Rolling of dice without NdM support (a die/dice)
 - More soon!
 
 ## Stack
