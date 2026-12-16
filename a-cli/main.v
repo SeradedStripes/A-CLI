@@ -13,6 +13,7 @@ import du
 import die
 import lookup
 import output
+import coolvideo
 
 fn main() {
 	args := os.args[1..]
@@ -86,6 +87,12 @@ fn main() {
 		'output' {
 			output.cmd_output(rest) or {
 				eprintln('a output: ${err}')
+				exit(1)
+			}
+		}
+		'coolvideo' {
+			coolvideo.cmd_coolvideo(rest) or {
+				eprintln('a coolvideo: ${err}')
 				exit(1)
 			}
 		}

@@ -11,6 +11,7 @@ import du
 import die
 import lookup
 import output
+import coolvideo
 
 // cmd_help runs the help command.
 pub fn cmd_help(args []string) ! {
@@ -52,6 +53,9 @@ pub fn cmd_help(args []string) ! {
 		'output' {
 			output.print_output_help()
 		}
+		'coolvideo' {
+			coolvideo.print_coolvideo_help()
+		}
 		'help' {
 			print_help_help()
 		}
@@ -71,7 +75,7 @@ fn parse_help_topic(args []string) !string {
 	topic := args[0].to_lower()
 	match topic {
 		'top', 'scc', 'fetch', 'image', 'hash', 'b64', 'ports', 'du', 'die', 'lookup', 'output',
-		'help' {
+		'coolvideo', 'help' {
 			return topic
 		}
 		'-h', '--help', '-help' {
@@ -102,6 +106,7 @@ fn print_help_index() {
 	println('  die       Roll dice.')
 	println('  lookup    Look up things')
 	println('  output    Print a link.')
+	println('  coolvideo Play a cool video.')
 	println('  help      Show help for a or for a command.')
 	println('')
 	println('Examples:')
